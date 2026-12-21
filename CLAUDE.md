@@ -22,6 +22,7 @@
 - Tes: `npm test`. Butuh `redis-server` lokal. `test/fake-upstash.js` meniru REST API Upstash.
 
 ## Deploy
+- Proyek Vercel `kuis-akademi-skhole-2026` (link: https://kuisakademiskhole26.vercel.app) tersambung ke repo **`freezyyhelloww/kuis-akademi-skhole-2026`**, branch `main`. Push ke repo ini langsung ter-deploy. Repo `kuis-akademi-skhole` yang lama tidak tersambung ke Vercel.
 - Vercel, Framework Preset: Other, tanpa build command. File `index.html` disajikan statis, `api/skor.js` menjadi function.
 
 ## Kontrak API (sudah dipakai oleh `index.html`, jangan diubah):
