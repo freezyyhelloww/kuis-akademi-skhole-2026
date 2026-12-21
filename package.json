@@ -1,0 +1,11 @@
+{
+  "name": "kuis-akademi-skhole",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/skor.test.js"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.35.0"
+  }
+}

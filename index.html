@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis Pencerdasan Angkatan Skhole</title>
+<meta name="description" content="Kuis pilihan ganda materi Akademi Skhole 2026, dari Day 0 sampai Mentoring Days Out, dengan papan skor bersama.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#22205a;--bg2:#2f2c7a;--card:#38358c;--ink:#f6f4ff;--mute:#c9c5f0;--gold:#ffc83d;--pink:#ff6fa8;--ok:#2fc27a;--bad:#ff5a5f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;
+background:radial-gradient(circle at 15% 10%,#4a3fb0 0,transparent 40%),radial-gradient(circle at 85% 85%,#5b3a9e 0,transparent 45%),var(--bg)}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 20px;font-weight:800}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 48px}
+.primary{background:var(--gold);color:#2a2160}
+.ghost{background:transparent;color:var(--ink);border:2px solid #6d68c9}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.stars{position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(2px 2px at 20% 30%,#fff8,transparent),radial-gradient(1.5px 1.5px at 70% 20%,#fff9,transparent),radial-gradient(2px 2px at 40% 80%,#fff6,transparent),radial-gradient(1.5px 1.5px at 90% 60%,#fff8,transparent),radial-gradient(1px 1px at 10% 70%,#fff9,transparent),radial-gradient(1.5px 1.5px at 55% 50%,#fff5,transparent)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding:12px 0 20px}
+.hero h1{font-size:clamp(34px,6vw,52px);color:var(--gold)}
+.hero p{color:var(--mute);margin:10px 0 0}
+.moon{width:100%;max-width:260px;justify-self:center}
+.panel{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 10px 30px #0004}
+.form{display:grid;gap:12px}
+.form label{font-weight:800}
+.form input,.form select{width:100%;min-height:48px;border-radius:12px;border:2px solid #6d68c9;background:#24216a;color:var(--ink);padding:10px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#24216a;color:var(--ink);border:2px solid #6d68c9;min-height:44px;padding:8px 14px;border-radius:999px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.note{font-size:14px;color:var(--mute);margin:0}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.moon{max-width:160px;order:-1}}
+</style>
+<div class="stars"></div>
+
+<section id="start">
+  <div class="hero">
+    <div>
+      <h1>Kuis Pencerdasan Angkatan</h1>
+      <p>Uji pemahaman materi Akademi Skhole 2026, dari Day 0 sampai Mentoring Days Out. Jawab cepat untuk poin lebih besar, lalu cek posisimu di papan skor.</p>
+    </div>
+    <svg class="moon" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="78" fill="#ffd45e"/>
+      <circle cx="72" cy="80" r="14" fill="#e9b93a"/><circle cx="125" cy="120" r="20" fill="#e9b93a"/><circle cx="118" cy="70" r="8" fill="#e9b93a"/><circle cx="80" cy="135" r="9" fill="#e9b93a"/>
+      <path d="M40 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff"/>
+      <path d="M170 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/>
+      <path d="M160 30l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#ff9cc4"/>
+    </svg>
+  </div>
+  <form class="panel form" id="setup">
+    <label for="nama">Nama kamu</label>
+    <input id="nama" maxlength="30" autocomplete="nickname" placeholder="contoh: Ashraf" required>
+    <span style="font-weight:800">Pilih materi</span>
+    <div class="chips" id="modes" role="group" aria-label="Pilih materi"></div>
+    <p class="note" id="modeInfo"></p>
+    <button class="primary" type="submit">Mulai kuis</button>
+  </form>
+</section>
+
+<style>
+#play{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;font-weight:800}
+.pill{background:#24216a;border-radius:999px;padding:6px 14px}
+.bar{height:12px;border-radius:999px;background:#24216a;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:100%;background:var(--gold);transition:width .25s linear}
+.qcard{background:#fff;color:#221d55;border-radius:22px;padding:26px 22px;min-height:150px;display:grid;place-items:center;text-align:center;box-shadow:0 10px 30px #0005}
+.qcard small{display:block;color:#6a63b8;font-weight:800;margin-bottom:6px}
+.qcard h2{font-size:clamp(22px,3.6vw,30px)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.opt{color:#fff;text-align:left;min-height:84px;font-size:17px;border-radius:18px;padding:14px 16px;box-shadow:0 5px 0 #0003;transition:transform .1s,opacity .2s}
+.opt:hover{transform:translateY(-2px)}
+.opt:nth-child(1){background:#e2457a}.opt:nth-child(2){background:#2f8be0}.opt:nth-child(3){background:#e8a21a}.opt:nth-child(4){background:#20a868}
+.opt.dim{opacity:.35}.opt.right{outline:5px solid #fff;opacity:1}.opt.wrong{outline:5px solid #1a1640}
+.fb{margin-top:16px;border-radius:18px;padding:16px 18px;display:none}
+.fb.show{display:block}.fb.ok{background:#1e7a4f}.fb.no{background:#8c2d43}
+.fb b{font-family:"Baloo 2",sans-serif;font-size:22px;display:block}
+.fb p{margin:4px 0 12px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}.opt{min-height:60px}}
+</style>
+<section id="play" aria-live="polite">
+  <div class="top"><span class="pill" id="prog"></span><span class="pill" id="sec"></span><span class="pill">Skor <span id="pts">0</span></span></div>
+  <div class="bar"><i id="timer"></i></div>
+  <div class="qcard"><div><small id="tleft"></small><h2 id="qtext"></h2></div></div>
+  <div class="opts" id="opts"></div>
+  <div class="fb" id="fb"><b id="fbTitle"></b><p id="fbText"></p><button class="primary" id="next">Lanjut</button></div>
+</section>
+
+<style>
+#end{display:none}
+.result{text-align:center}
+.result h2{font-size:clamp(30px,5vw,44px);color:var(--gold)}
+.big{font-family:"Baloo 2",sans-serif;font-size:64px;line-height:1;margin:10px 0 4px}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.review{margin-top:18px;text-align:left;display:grid;gap:10px}
+.review div{background:#24216a;border-radius:14px;padding:12px 14px}
+.review small{color:var(--mute)}
+#saveMsg{margin-top:10px}
+</style>
+<section id="end">
+  <div class="panel result">
+    <h2 id="endTitle"></h2>
+    <div class="big" id="endScore"></div>
+    <div>poin</div>
+    <div class="stats"><span class="pill" id="endCorrect"></span><span class="pill" id="endStreak"></span></div>
+    <p class="note" id="saveMsg"></p>
+    <div class="actions"><button class="primary" id="again">Main lagi</button><button class="ghost" id="copy">Salin hasil</button></div>
+    <div class="review" id="review"></div>
+  </div>
+</section>
+
+<style>
+.board{margin-top:24px}
+.board h3{font-size:28px;margin-bottom:4px}
+.rows{display:grid;gap:8px;margin-top:12px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:#24216a;border-radius:14px;padding:10px 14px}
+.row .rk{font-family:"Baloo 2",sans-serif;font-size:22px;color:var(--mute);text-align:center}
+.row:nth-child(1) .rk{color:var(--gold)}.row:nth-child(2) .rk{color:#dfe3f0}.row:nth-child(3) .rk{color:#e9a56b}
+.row .nm{font-weight:800;overflow-wrap:anywhere}.row .nm small{display:block;font-weight:600;color:var(--mute)}
+.row .sc{font-family:"Baloo 2",sans-serif;font-size:22px;color:var(--gold)}
+.row.me{outline:3px solid var(--pink)}
+.preview{display:none;margin-top:8px;background:#5a2d6e;border-radius:12px;padding:8px 12px;font-size:14px}
+.admin{display:none;margin-top:14px;gap:8px;flex-wrap:wrap;align-items:center}
+.admin button{min-height:40px;padding:6px 14px;font-size:14px;background:var(--bad);color:#fff}
+</style>
+<section class="panel board" id="board">
+  <h3>Papan skor</h3>
+  <p class="note">Peringkat dari mode "Semua materi". Yang disimpan hanya skor terbaik tiap orang.</p>
+  <p class="preview" id="preview">Mode pratinjau: papan skor bersama belum tersambung, jadi skor hanya tersimpan di perangkat ini.</p>
+  <div class="rows" id="rows"><p class="note">Memuat papan skor...</p></div>
+  <div class="admin" id="admin"><button type="button" id="reset">Reset papan skor (panitia)</button><span class="note" id="adminMsg"></span></div>
+</section>
+
+</div>
+
+<script id="data" type="application/json">{"sections": ["Day 0", "Day 1", "Day 2", "Day 4", "Day 5", "Days Out"], "questions": [{"s": "Day 0", "q": "Tiga kewajiban dasar dalam Tridharma Perguruan Tinggi adalah...", "a": "Pendidikan, penelitian, dan pengabdian masyarakat", "w": ["Pendidikan, organisasi, dan kepemimpinan", "Penelitian, kewirausahaan, dan pengabdian", "Pengajaran, ujian, dan wisuda"], "e": "Tridharma: pendidikan, penelitian, dan pengabdian kepada masyarakat."}, {"s": "Day 0", "q": "PoPoPe dalam materi Day 0 merupakan singkatan dari...", "a": "Posisi, Potensi, Peran", "w": ["Posisi, Prestasi, Peran", "Potensi, Proses, Pengabdian", "Peran, Potensi, Pendidikan"], "e": "PoPoPe = Posisi, Potensi, dan Peran mahasiswa."}, {"s": "Day 0", "q": "Manakah yang BUKAN termasuk peran mahasiswa menurut materi PoPoPe?", "a": "Problem solver", "w": ["Agent of change", "Moral force", "Iron stock"], "e": "Peran mahasiswa: agent of change, social control, moral force, dan iron stock."}, {"s": "Day 0", "q": "Peran mahasiswa berdasar pada undang-undang...", "a": "UU No. 40 Tahun 2009 tentang Kepemudaan", "w": ["UU No. 14 Tahun 2005 tentang Guru dan Dosen", "UU No. 20 Tahun 2003 tentang Sisdiknas", "UU No. 12 Tahun 2012 tentang Dikti"], "e": "Peran mahasiswa sebagai konsekuensi posisi dan potensi berdasar pada UU No. 40 Tahun 2009 tentang Kepemudaan."}, {"s": "Day 0", "q": "Semboyan Ki Hajar Dewantara \"Ing madya mangun karsa\" berarti...", "a": "Di tengah membangun semangat", "w": ["Di depan memberi teladan", "Di belakang memberi dorongan", "Di mana pun tetap belajar"], "e": "Ing ngarsa sung tuladha (depan), ing madya mangun karsa (tengah), tut wuri handayani (belakang)."}, {"s": "Day 0", "q": "Menurut Ki Hajar Dewantara, daya karsa berkaitan dengan aspek...", "a": "Konatif/psikomotorik", "w": ["Kognitif", "Afektif", "Spiritual"], "e": "Daya cipta = kognitif, daya rasa = afektif, daya karsa = konatif/psikomotorik."}, {"s": "Day 0", "q": "Skhole termasuk ke dalam jalur pendidikan...", "a": "Nonformal", "w": ["Formal", "Informal", "Vokasi"], "e": "Pendidikan terbagi menjadi formal, informal, dan nonformal. Skhole termasuk nonformal."}, {"s": "Day 0", "q": "Apa perbedaan pedagogi dan pedagogik?", "a": "Pedagogi = pendidikan, pedagogik = ilmu pendidikan", "w": ["Pedagogi = ilmu pendidikan, pedagogik = pendidikan", "Keduanya memiliki arti yang sama persis", "Pedagogi untuk anak, pedagogik untuk dewasa"], "e": "Pedagogi berarti pendidikan, sedangkan pedagogik berarti ilmu pendidikan."}, {"s": "Day 0", "q": "Menurut C. Wright Mills, isu adalah...", "a": "Masalah yang belum terselesaikan", "w": ["Berita yang sedang viral", "Opini pribadi seseorang", "Masalah yang sudah selesai"], "e": "Isu adalah masalah yang belum terselesaikan, terbagi menjadi isu personal dan isu publik."}, {"s": "Day 0", "q": "Dalam format kajian IMRaD, bagian yang mengkritisi hasil kajian adalah...", "a": "Discussion", "w": ["Introduction", "Material & Method", "Result"], "e": "Introduction meyakinkan pembaca, Method menjelaskan cara meneliti, Result melaporkan hasil apa adanya, Discussion mengkritisi hasil."}, {"s": "Day 0", "q": "Framework untuk menyaring sumber informasi adalah...", "a": "CRAAP", "w": ["5 Whys", "Fishbone Diagram", "SWOT"], "e": "CRAAP: Currency, Relevance, Authority, Accuracy, Purpose."}, {"s": "Day 0", "q": "Mencari akar masalah dengan bertanya \"kenapa\" berulang kali disebut...", "a": "5 Whys", "w": ["Fishbone Diagram", "CRAAP", "IMRaD"], "e": "5 Whys menggali akar masalah lewat pertanyaan \"kenapa\" yang berulang."}, {"s": "Day 1", "q": "Dua dimensi self-awareness adalah...", "a": "Internal dan eksternal", "w": ["Kognitif dan afektif", "Formal dan nonformal", "Personal dan publik"], "e": "Self-awareness terbagi menjadi internal self-awareness dan external self-awareness."}, {"s": "Day 1", "q": "External self-awareness adalah...", "a": "Kepekaan terhadap cara orang lain memandang kita", "w": ["Pemahaman jelas tentang nilai diri sendiri", "Kemampuan mengatur emosi saat marah", "Kemampuan berbicara di depan umum"], "e": "External self-awareness: seberapa peka kita terhadap cara orang lain memandang dan merasakan kehadiran kita di tim."}, {"s": "Day 1", "q": "Dalam analisis SWOT, yang termasuk faktor eksternal adalah...", "a": "Opportunities dan Threats", "w": ["Strengths dan Weaknesses", "Strengths dan Opportunities", "Weaknesses dan Threats"], "e": "Strengths dan Weaknesses = internal; Opportunities dan Threats = eksternal."}, {"s": "Day 1", "q": "Strategi TOWS yang menggabungkan kelemahan dan peluang adalah...", "a": "WO", "w": ["SO", "ST", "WT"], "e": "WO = Weaknesses + Opportunities."}, {"s": "Day 1", "q": "Dalam model komunikasi Lasswell, \"in which channel\" artinya...", "a": "Media/saluran untuk menyampaikan pesan", "w": ["Siapa yang menerima pesan", "Apa isi pesan yang disampaikan", "Dampak yang diharapkan dari pesan"], "e": "Who, says what, in which channel (media), to whom, with what effect."}, {"s": "Day 1", "q": "Mengulang poin penting lawan bicara agar tidak salah tafsir adalah langkah...", "a": "Klarifikasi dan konfirmasi", "w": ["Pahami kebutuhan riil", "Empati tanpa menghakimi", "Passive listening"], "e": "Langkah active listening: pahami kebutuhan riil, empati tanpa menghakimi, klarifikasi dan konfirmasi."}, {"s": "Day 1", "q": "Manakah yang BUKAN termasuk prinsip 7C komunikasi?", "a": "Creative", "w": ["Concise", "Coherent", "Courteous"], "e": "7C: clear, concise, concrete, correct, coherent, complete, courteous."}, {"s": "Day 1", "q": "Dalam prinsip REACH, \"humble\" berarti...", "a": "Mau mendengarkan dan tidak merasa lebih tahu", "w": ["Pesan mudah didengar dan dipahami", "Menghargai latar belakang lawan bicara", "Terbuka agar tidak terjadi multitafsir"], "e": "REACH: Respect, Empathy, Audible, Clarity, Humble."}, {"s": "Day 2", "q": "Menurut Kotter (1990), kepemimpinan berkaitan dengan...", "a": "Penentuan arah, penyelarasan, dan motivasi", "w": ["Perencanaan, pengorganisasian, dan kontrol", "Penilaian, evaluasi, dan revisi", "Pengumpulan data dan analisis"], "e": "Kotter: penentuan arah, penyelarasan anggota, serta motivasi dan inspirasi untuk perubahan."}, {"s": "Day 2", "q": "Jika pemimpin diibaratkan kompas, manajer diibaratkan...", "a": "Peta", "w": ["Kapal", "Mesin", "Jam"], "e": "Pemimpin sebagai kompas, manajer sebagai peta."}, {"s": "Day 2", "q": "Fungsi manajerial yang mengubah rencana tertulis menjadi tindakan nyata adalah...", "a": "Actuating", "w": ["Planning", "Organizing", "Controlling"], "e": "Actuating mengubah rencana dan struktur organisasi menjadi tindakan nyata."}, {"s": "Day 2", "q": "Dalam framework WOOP, \"Obstacle\" berarti...", "a": "Hambatan dalam mencapai tujuan", "w": ["Hasil jika tujuan tercapai", "Tujuan yang ingin dicapai", "Upaya menghadapi hambatan"], "e": "WOOP: Wish (tujuan), Outcome (hasil), Obstacle (hambatan), Plan (upaya)."}, {"s": "Day 2", "q": "Karakteristik berpikir kritis \"skeptisisme\" berarti...", "a": "Berhati-hati dalam menerima informasi", "w": ["Menolak semua informasi baru", "Mencari informasi secara mendalam", "Meninjau ulang proses berpikir"], "e": "Skeptisisme = berhati-hati dalam menerima informasi, bukan menolak semuanya."}, {"s": "Day 2", "q": "Tahap paling akhir dari tahapan berpikir kritis adalah...", "a": "Menciptakan", "w": ["Mengevaluasi", "Menganalisis", "Menerapkan"], "e": "Mengingat, memahami, menerapkan, menganalisis, mengevaluasi, lalu menciptakan."}, {"s": "Day 2", "q": "Dalam metode IDEAL, kerangka SMART dipakai pada tahap...", "a": "Define the outcome", "w": ["Identify the problem", "Explore possible strategies", "Look and learn"], "e": "SMART dipakai untuk menetapkan tujuan yang jelas dan spesifik (Define the outcome)."}, {"s": "Day 2", "q": "RICE Framework terdiri dari Reach, Impact, Confidence, dan...", "a": "Effort", "w": ["Efficiency", "Evaluation", "Execution"], "e": "RICE: Reach, Impact, Confidence, Effort."}, {"s": "Day 2", "q": "Gibbs Reflective Cycle digunakan pada tahap IDEAL...", "a": "Look and learn", "w": ["Anticipate outcomes and act", "Define the outcome", "Identify the problem"], "e": "Look and learn adalah tahap refleksi, salah satunya dengan Gibbs Reflective Cycle."}, {"s": "Day 2", "q": "Prinsip MECE merupakan singkatan dari...", "a": "Mutually Exclusive, Collectively Exhaustive", "w": ["Mutually Effective, Collectively Efficient", "Mostly Exclusive, Completely Exhaustive", "Measurable, Exact, Clear, Easy"], "e": "MECE: Mutually Exclusive, Collectively Exhaustive."}, {"s": "Day 2", "q": "Sense of Community (SOC) akan terbentuk jika...", "a": "SOB sudah terpenuhi", "w": ["Ada ketua kelompok yang tegas", "Semua anggota selalu setuju", "Kegiatan rutin sudah berjalan"], "e": "SOC terbentuk ketika Sense of Belonging (SOB) sudah terpenuhi."}, {"s": "Day 2", "q": "Komponen SOB berupa kontribusi nyata individu dalam kelompok adalah...", "a": "Keterlibatan", "w": ["Penerimaan", "Penghargaan", "Keanggotaan"], "e": "Komponen SOB: penerimaan, penghargaan, dan keterlibatan. Keanggotaan adalah komponen SOC."}, {"s": "Day 4", "q": "Dua komponen empati adalah...", "a": "Kognitif dan afektif", "w": ["Internal dan eksternal", "Verbal dan nonverbal", "Formal dan informal"], "e": "Kognitif = memahami perasaan dan pikiran orang lain; afektif = membagikan perasaan."}, {"s": "Day 4", "q": "Empathy map sebagai alat visual kolaboratif dikemukakan oleh...", "a": "Gray (2017)", "w": ["Kim & Ji (2018)", "Kotter (1990)", "C. Wright Mills"], "e": "Empathy map (Gray, 2017); gap analysis (Kim & Ji, 2018)."}, {"s": "Day 4", "q": "Komponen empathy map yang berisi ketakutan atau hambatan adalah...", "a": "Pain", "w": ["Gain", "Hear", "See"], "e": "Pain = ketakutan/hambatan; Gain = harapan/kebutuhan/hasil positif."}, {"s": "Day 4", "q": "Isi komponen \"Say\" pada empathy map harus berupa...", "a": "Fakta", "w": ["Opini kita sendiri", "Asumsi", "Harapan"], "e": "Say berisi hal yang diucapkan seseorang/kelompok dan harus berupa fakta."}, {"s": "Day 4", "q": "Dalam gap analysis, kondisi faktual berdasarkan data disebut...", "a": "Current state", "w": ["Ideal state", "Gap", "Action plan"], "e": "Current state = kondisi faktual; ideal state = kondisi target; gap = selisihnya."}, {"s": "Day 5", "q": "Rumah belajar dengan jumlah adik terbanyak adalah...", "a": "Kebon Bibit (42 adik)", "w": ["Cicaheum (35 adik)", "Mentari (27 adik)", "Rancaekek (24 adik)"], "e": "Kebon Bibit 42, Cicaheum 35, Mentari 27, Rancaekek 24 adik."}, {"s": "Day 5", "q": "Rumah belajar yang jadwal mengajarnya setiap hari Minggu adalah...", "a": "Cicaheum", "w": ["Mentari", "Rancaekek", "Kebon Bibit"], "e": "Cicaheum mengajar setiap Minggu 09.15 sampai 12.00; tiga rumah belajar lainnya hari Sabtu."}, {"s": "Day 5", "q": "Divisi rumah belajar yang berfokus pada hubungan dengan stakeholder setempat adalah...", "a": "Relasi masyarakat", "w": ["Pengajaran", "Kaderisasi", "Eksternal"], "e": "Divisi pengajaran mengurus materi dan metode; relasi masyarakat mengurus hubungan dengan stakeholder."}, {"s": "Day 5", "q": "Kaderisasi termasuk ke dalam bidang...", "a": "Manajemen Personalia", "w": ["Kesekjenan", "Eksternal", "Komeninfo"], "e": "Manajemen Personalia: Apresiasi dan Kekeluargaan, Kaderisasi, Manajemen Internal."}, {"s": "Day 5", "q": "Fungsi utama KPI adalah...", "a": "Mengukur hasil lewat indikator yang dipantau", "w": ["Menentukan arah dan tujuan utama", "Merancang proses pengajaran", "Mencatat kehadiran pengajar"], "e": "OKR menentukan arah, KPI mengukur hasil, SAP merancang proses."}, {"s": "Day 5", "q": "SAP (Satuan Acuan Pengajaran) berfungsi untuk...", "a": "Merancang proses pembelajaran", "w": ["Menetapkan hasil yang ingin dicapai", "Memantau pencapaian indikator", "Merekrut pengajar baru"], "e": "OKR menetapkan hasil, KPI memantau pencapaian, SAP mengatur proses pembelajaran."}, {"s": "Day 5", "q": "Ciri OKR yang baik adalah...", "a": "Fokus, terukur, dan berbatas waktu", "w": ["Banyak, fleksibel, dan tanpa target", "Umum, abstrak, dan jangka panjang", "Rahasia, singkat, dan tanpa ukuran"], "e": "OKR yang baik fokus pada tujuan terpenting, punya ukuran dan target, dan dinilai dalam periode tertentu."}, {"s": "Days Out", "q": "Latihan soal bertahap, memeriksa jawaban, lalu memberi umpan balik adalah contoh paradigma...", "a": "Behavioristik", "w": ["Kognitivistik", "Konstruktivistik", "Humanistik"], "e": "Behavioristik: perubahan perilaku melalui latihan, pembiasaan, dan umpan balik."}, {"s": "Days Out", "q": "Membangun suasana belajar yang aman agar adik tidak segan bertanya adalah paradigma...", "a": "Humanistik", "w": ["Behavioristik", "Kognitivistik", "Konstruktivistik"], "e": "Humanistik memperhatikan kebutuhan, minat, perasaan, dan perkembangan diri peserta didik."}, {"s": "Days Out", "q": "Menjelaskan pecahan dengan perumpamaan membagi makanan adalah contoh paradigma...", "a": "Kognitivistik", "w": ["Behavioristik", "Konstruktivistik", "Humanistik"], "e": "Kognitivistik menghubungkan informasi baru dengan pengetahuan yang sudah dimiliki."}, {"s": "Days Out", "q": "Kompetensi guru yang berkaitan dengan penguasaan bidang ilmu adalah kompetensi...", "a": "Profesional", "w": ["Pedagogik", "Sosial", "Kepribadian"], "e": "Empat kompetensi guru (UU 14/2005): pedagogik, profesional, sosial, kepribadian."}, {"s": "Days Out", "q": "Kompetensi tambahan pengajar Skhole adalah...", "a": "Kreatif-inovatif dan memanajemen adik-adik", "w": ["Menguasai bahasa asing", "Memiliki sertifikat mengajar", "Mampu mengoperasikan proyektor"], "e": "Pengajar Skhole perlu kreatif dan inovatif serta mampu memanajemen adik-adik."}, {"s": "Days Out", "q": "Pembelajaran melalui pengerjaan suatu proyek disebut...", "a": "Project-Based Learning (PjBL)", "w": ["Problem-Based Learning (PBL)", "Inquiry-Based Learning", "Studi kasus"], "e": "PjBL memakai proyek; PBL memakai permasalahan sebagai dasar belajar."}, {"s": "Days Out", "q": "Film, slide, dan proyektor termasuk media pembelajaran...", "a": "Yang diproyeksikan", "w": ["Yang tidak diproyeksikan", "Auditif", "Berdaya liput luas"], "e": "Berdasarkan teknik pemakaian: media yang diproyeksikan dan yang tidak diproyeksikan."}, {"s": "Days Out", "q": "Tahap pertama dalam model ASSURE adalah...", "a": "Analyze learners", "w": ["State objectives", "Select methods, media, and materials", "Evaluate and revise"], "e": "ASSURE: Analyze learners, State objectives, Select, Utilize, Require participation, Evaluate and revise."}, {"s": "Days Out", "q": "Tahap \"Require learner participation\" dalam ASSURE artinya...", "a": "Melibatkan peserta didik secara aktif", "w": ["Menentukan tujuan pembelajaran", "Menganalisis karakteristik peserta didik", "Mengevaluasi penggunaan media"], "e": "Require learner participation = melibatkan peserta didik secara aktif dalam pembelajaran."}]}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const SECS = D.sections, BANK = D.questions, TIME = 20, NALL = 20;
+const $ = i => document.getElementById(i);
+let mode = 'all', S = null, tick = null, lastRows = [];
+
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pool = m => m === 'all' ? BANK : BANK.filter(q => q.s === m);
+
+function renderModes() {
+  const ms = [['all', 'Semua materi']].concat(SECS.map(s => [s, s]));
+  $('modes').innerHTML = ms.map(([v, l]) => `<button type="button" class="chip" data-m="${v}" aria-pressed="${v === mode}">${l}</button>`).join('');
+  const n = pool(mode).length;
+  $('modeInfo').textContent = mode === 'all'
+    ? `${NALL} soal acak dari ${n} soal semua materi (beda tiap main), ${TIME} detik per soal. Skor masuk papan skor.`
+    : `${n} soal latihan ${mode}, ${TIME} detik per soal. Mode latihan tidak masuk papan skor.`;
+}
+$('modes').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; mode = b.dataset.m; renderModes(); });
+
+function show(id) { for (const s of ['start', 'play', 'end']) $(s).style.display = s === id ? 'block' : 'none'; $('board').style.display = id === 'play' ? 'none' : 'block'; window.scrollTo(0, 0); if (id !== 'play') loadBoard(); }
+
+$('setup').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('nama').value.replace(/[<>\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim(); $('nama').value = name; if (!name) return $('nama').focus();
+  try { localStorage.setItem('skhole-nama', name); } catch {}
+  const qs = shuffle(pool(mode)).slice(0, mode === 'all' ? NALL : 99).map(q => ({ ...q, o: shuffle([q.a, ...q.w]) }));
+  S = { name, mode, qs, i: 0, pts: 0, ok: 0, streak: 0, best: 0, log: [], phase: 'q', left: TIME };
+  show('play'); ask();
+});
+
+function ask() {
+  const q = S.qs[S.i];
+  $('prog').textContent = `Soal ${S.i + 1} / ${S.qs.length}`;
+  $('sec').textContent = q.s;
+  $('pts').textContent = S.pts;
+  $('qtext').textContent = q.q;
+  $('opts').innerHTML = q.o.map((t, k) => `<button class="opt" data-k="${k}"></button>`).join('');
+  [...$('opts').children].forEach((b, k) => b.textContent = q.o[k]);
+  $('fb').className = 'fb';
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(tick);
+  const end = Date.now() + S.left * 1000;
+  const draw = () => {
+    S.left = Math.max(0, (end - Date.now()) / 1000);
+    $('timer').style.width = (S.left / TIME * 100) + '%';
+    $('tleft').textContent = `${Math.ceil(S.left)} detik`;
+    if (S.left <= 0) { clearInterval(tick); answer(-1); }
+  };
+  draw(); tick = setInterval(draw, 200);
+}
+
+$('opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b && S.phase === 'q') answer(+b.dataset.k); });
+
+function answer(k) {
+  clearInterval(tick);
+  const q = S.qs[S.i], right = k >= 0 && q.o[k] === q.a;
+  let gain = 0;
+  if (right) { S.streak++; S.best = Math.max(S.best, S.streak); S.ok++; gain = 600 + Math.round(400 * S.left / TIME) + (S.streak >= 3 ? 100 : 0); }
+  else S.streak = 0;
+  S.pts += gain; S.picked = k; S.gain = gain; S.phase = 'fb';
+  S.log.push({ q: q.q, a: q.a, you: k >= 0 ? q.o[k] : '(waktu habis)', right, e: q.e });
+  reveal(k);
+}
+
+function reveal(k) {
+  const q = S.qs[S.i], right = k >= 0 && q.o[k] === q.a;
+  [...$('opts').children].forEach((b, j) => { b.disabled = true; b.classList.add(q.o[j] === q.a ? 'right' : (j === k ? 'wrong' : 'dim')); });
+  $('pts').textContent = S.pts;
+  $('fb').className = 'fb show ' + (right ? 'ok' : 'no');
+  $('fbTitle').textContent = right ? `Benar! +${S.gain}${S.streak >= 3 ? ' (streak ' + S.streak + ')' : ''}` : (k < 0 ? 'Waktu habis!' : 'Belum tepat');
+  $('fbText').textContent = (right ? '' : `Jawaban: ${q.a}. `) + q.e;
+  $('next').textContent = S.i + 1 < S.qs.length ? 'Lanjut' : 'Lihat hasil';
+  $('next').focus({ preventScroll: true });
+}
+
+$('next').addEventListener('click', () => {
+  if (S.i + 1 < S.qs.length) { S.i++; S.phase = 'q'; S.left = TIME; ask(); } else finish();
+});
+
+function finish() {
+  S.phase = 'end'; show('end');
+  const pct = S.ok / S.qs.length;
+  $('endTitle').textContent = pct >= .8 ? `Keren, ${S.name}!` : pct >= .5 ? `Lumayan, ${S.name}!` : `Ayo baca modulnya lagi, ${S.name}!`;
+  $('endScore').textContent = S.pts.toLocaleString('id-ID');
+  $('endCorrect').textContent = `${S.ok} / ${S.qs.length} benar`;
+  $('endStreak').textContent = `Streak terbaik ${S.best}`;
+  const wrong = S.log.filter(l => !l.right);
+  $('review').innerHTML = wrong.length ? '<h3>Pembahasan soal yang salah</h3>' + wrong.map(() => '<div><b></b><br><small></small><p style="margin:6px 0 0"></p></div>').join('') : '<p class="note" style="text-align:center">Semua jawaban benar. Mantap!</p>';
+  [...$('review').querySelectorAll('div')].forEach((d, i) => {
+    const l = wrong[i];
+    d.querySelector('b').textContent = l.q;
+    d.querySelector('small').textContent = `Jawabanmu: ${l.you} | Benar: ${l.a}`;
+    d.querySelector('p').textContent = l.e;
+  });
+  save();
+}
+
+$('again').addEventListener('click', () => { S = null; show('start'); renderModes(); });
+$('copy').addEventListener('click', async () => {
+  const t = `Kuis Pencerdasan Angkatan Skhole (${S.mode === 'all' ? 'Semua materi' : S.mode}): ${S.name} - ${S.pts} poin, ${S.ok}/${S.qs.length} benar`;
+  try { await navigator.clipboard.writeText(t); $('copy').textContent = 'Tersalin!'; } catch { $('copy').textContent = 'Gagal menyalin'; }
+  setTimeout(() => $('copy').textContent = 'Salin hasil', 2000);
+});
+
+/* ---------- Papan skor: /api/skor, atau localStorage di mode pratinjau ---------- */
+const API = '/api/skor', LOKAL = 'skhole-skor-pratinjau';
+let preview = false;
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+const newId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+let myId = store.get('skhole-id');
+if (!myId || !/^[A-Za-z0-9_-]{8,64}$/.test(myId)) { myId = newId(); store.set('skhole-id', myId); }
+
+const lokal = () => { try { const r = JSON.parse(store.get(LOKAL) || '[]'); return Array.isArray(r) ? r : []; } catch { return []; } };
+const urut = rows => rows.slice().sort((a, b) => b.score - a.score || a.at - b.at).slice(0, 50);
+
+function setPreview(on) { preview = on; $('preview').style.display = on ? 'block' : 'none'; }
+
+function renderBoard(rows) {
+  lastRows = rows;
+  if (!rows.length) { $('rows').innerHTML = '<p class="note">Belum ada skor. Jadilah yang pertama!</p>'; return; }
+  $('rows').innerHTML = rows.map(() => '<div class="row"><span class="rk"></span><span class="nm"></span><span class="sc"></span></div>').join('');
+  [...$('rows').children].forEach((r, i) => {
+    const d = rows[i];
+    if (d.id === myId) r.classList.add('me');
+    r.querySelector('.rk').textContent = i + 1;
+    const nm = r.querySelector('.nm'); nm.textContent = String(d.name || 'Tanpa nama');
+    const sm = document.createElement('small'); sm.textContent = `${Number(d.correct) || 0}/${Number(d.total) || 0} benar`; nm.appendChild(sm);
+    r.querySelector('.sc').textContent = (Number(d.score) || 0).toLocaleString('id-ID');
+  });
+}
+
+async function loadBoard() {
+  try {
+    const r = await fetch(API, { cache: 'no-store', headers: { accept: 'application/json' } });
+    const ct = r.headers.get('content-type') || '';
+    if (r.status === 404 || !ct.includes('json')) throw new Error('belum ada');
+    if (!r.ok) { if (!lastRows.length) $('rows').innerHTML = '<p class="note">Papan skor sedang tidak bisa dimuat. Coba lagi sebentar.</p>'; return; }
+    const rows = await r.json();
+    if (!Array.isArray(rows)) throw new Error('bukan array');
+    setPreview(false); renderBoard(rows);
+  } catch {
+    setPreview(true); renderBoard(urut(lokal()));
+  }
+}
+
+async function save() {
+  const msg = $('saveMsg');
+  if (S.mode !== 'all') { msg.textContent = 'Mode latihan tidak masuk papan skor. Pilih "Semua materi" untuk ikut peringkat.'; return; }
+  const entri = { id: myId, name: S.name.slice(0, 30), score: S.pts, correct: S.ok, total: S.qs.length, at: Date.now() };
+  msg.textContent = 'Menyimpan skor...';
+  if (!preview) {
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(entri) });
+      const ct = r.headers.get('content-type') || '';
+      if (r.status !== 404 && ct.includes('json')) {
+        const res = await r.json();
+        if (r.ok) msg.textContent = res.saved ? 'Skor tersimpan di papan skor!' : `Skor terbaikmu tetap ${Number(res.best).toLocaleString('id-ID')} poin.`;
+        else if (r.status === 400) msg.textContent = 'Skor ditolak papan skor (' + (res.error || 'data tidak valid') + '). Pakai "Salin hasil" untuk membagikannya.';
+        else msg.textContent = 'Papan skor sedang gangguan, skormu belum tersimpan. Pakai "Salin hasil" untuk membagikannya.';
+        loadBoard(); return;
+      }
+      setPreview(true);
+    } catch {
+      msg.textContent = 'Koneksi terputus, skormu belum tersimpan. Pakai "Salin hasil" untuk membagikannya.'; return;
+    }
+  }
+  const rows = lokal(), old = rows.find(x => x.id === myId);
+  if (old && old.score >= entri.score) msg.textContent = `Skor terbaikmu tetap ${old.score.toLocaleString('id-ID')} poin (mode pratinjau).`;
+  else { store.set(LOKAL, JSON.stringify(urut(rows.filter(x => x.id !== myId).concat(entri)))); msg.textContent = 'Skor tersimpan di perangkat ini (mode pratinjau).'; }
+  renderBoard(urut(lokal()));
+}
+
+// Segarkan papan skor tiap 15 detik selama tidak sedang bermain.
+setInterval(() => { if (!document.hidden && (!S || S.phase === 'end')) loadBoard(); }, 15000);
+
+/* ---------- Reset papan skor (panitia): buka halaman dengan ?panitia ---------- */
+if (new URLSearchParams(location.search).has('panitia')) $('admin').style.display = 'flex';
+$('reset').addEventListener('click', async () => {
+  const msg = $('adminMsg');
+  if (preview) { if (confirm('Hapus semua skor pratinjau di perangkat ini?')) { store.set(LOKAL, '[]'); loadBoard(); msg.textContent = 'Skor pratinjau dihapus.'; } return; }
+  const kode = prompt('Kode panitia:'); if (!kode) return;
+  if (!confirm('Yakin mengosongkan seluruh papan skor? Ini tidak bisa dibatalkan.')) return;
+  try {
+    const r = await fetch(API, { method: 'DELETE', headers: { authorization: 'Bearer ' + kode } });
+    const res = await r.json().catch(() => ({}));
+    msg.textContent = r.ok ? 'Papan skor sudah dikosongkan.' : (res.error || 'Gagal mereset.');
+  } catch { msg.textContent = 'Koneksi terputus.'; }
+  loadBoard();
+});
+
+$('nama').value = store.get('skhole-nama') || '';
+renderModes();
+loadBoard();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+# Kuis Pencerdasan Angkatan Skhole: catatan serah terima
+
+## Konteks
+- Pemilik: mahasiswa baru SBM ITB, peserta Akademi Skhole 2026 (Skhole-ITB Mengajar), kelompok mentoring Sirius.
+- Tujuan: kuis pilihan ganda ala Quizizz untuk satu angkatan CaSkhole, dimainkan dari satu link Vercel tanpa akun.
+- Materi: Day 0, Day 1, Day 2, Day 4, Day 5, dan Mentoring Days Out. Day 3 tidak ada di sumber.
+- Bahasa: semua teks yang dilihat pemain berbahasa Indonesia.
+
+## Yang sudah selesai
+- `index.html`: situs statis satu file berisi CSS, JS, dan bank 53 soal (JSON di `<script id="data">`).
+  - Mode "Semua materi" (20 soal acak dari 53) dan latihan per Day.
+  - Timer 20 detik per soal. Poin benar = 600 + hingga 400 bonus kecepatan + 100 kalau streak 3 atau lebih.
+  - Pembahasan soal yang salah, tombol "Salin hasil", dan placeholder nama "contoh: Ashraf".
+  - Papan skor memanggil `/api/skor`. Selama endpoint itu belum ada, halaman masuk "mode pratinjau" dan memakai localStorage.
+- Sudah dites dengan Playwright di ukuran HP (390 px) dan desktop (1280 px), tanpa error JS.
+
+## Backend papan skor (sudah dibuat)
+- `api/skor.js`: Vercel Function (Node.js) untuk GET, POST, dan DELETE `/api/skor`.
+- `lib/validasi.js`: validasi body POST.
+- Data disimpan di Upstash Redis (Vercel Marketplace). Env var yang dibaca: `KV_REST_API_URL` dan `KV_REST_API_TOKEN`, atau `UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN`.
+- Reset panitia: buka `/?panitia`, tekan tombol reset, lalu masukkan kode. Kodenya adalah nilai env var `SKOR_ADMIN_SECRET`. Kalau env var itu kosong, reset nonaktif.
+- Tes: `npm test`. Butuh `redis-server` lokal. `test/fake-upstash.js` meniru REST API Upstash.
+
+## Deploy
+- Vercel, Framework Preset: Other, tanpa build command. File `index.html` disajikan statis, `api/skor.js` menjadi function.
+
+## Kontrak API (sudah dipakai oleh `index.html`, jangan diubah):
+   - `GET /api/skor` mengembalikan array JSON `[{id, name, score, correct, total, at}]`, paling banyak 50 entri, urut dari skor tertinggi.
+   - `POST /api/skor` menerima body JSON `{id, name, score, correct, total, at}`.
+     - Simpan hanya kalau skor ini lebih tinggi dari skor `id` yang sama, sehingga tiap orang punya satu skor terbaik.
+     - `id` adalah id acak per perangkat dari localStorage (`skhole-id`).
+   - Validasi di server:
+     - `name` berupa string 1 sampai 30 karakter, tanpa HTML.
+     - `total` harus 20.
+     - `correct` di antara 0 dan 20.
+     - `score` di antara 0 dan 20 × 1100.
+     - Tolak semua body lain dengan status 400.
+   - Saran implementasi: sorted set `skor` (member = id, score = skor) ditambah hash `skor:info` untuk menyimpan detail per id.
+   - Respons POST yang sukses: `{saved: true|false, best}`. Body yang ditolak mendapat 400 `{error}`.
+   - Server juga menolak skor yang tidak mungkin, yaitu kalau `score` di luar `correct × 600` sampai `correct × 1100`.
+
+## File pendamping (di luar folder ini)
+- `questions.py`: sumber bank soal dalam bentuk (section, soal, jawaban benar, 3 pengecoh, pembahasan).
+- `Kuis Skhole untuk Quizizz.xlsx`: soal yang sama dalam format impor Quizizz/Wayground.
+- `Modul Pencerdasan Angkatan Skhole 2026.pdf`: modul rangkuman materi (font Times, 12 pt, spasi 1,5, judul 14 pt).
