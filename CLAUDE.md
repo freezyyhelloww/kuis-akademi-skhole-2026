@@ -7,9 +7,9 @@
 - Bahasa: semua teks yang dilihat pemain berbahasa Indonesia.
 
 ## Yang sudah selesai
-- `index.html`: situs statis satu file berisi CSS, JS, dan bank 120 soal, 20 per Day (JSON di `<script id="data">`).
-  - Mode "Semua materi" (20 soal acak dari 120) dan latihan per Day (20 soal, mencakup seluruh materi Day itu).
-  - Timer 20 detik per soal. Poin benar = 600 + hingga 400 bonus kecepatan + 100 kalau streak 3 atau lebih.
+- `index.html`: situs statis satu file berisi CSS, JS, dan bank 156 soal per Day: 20 pilihan ganda (`t: "pg"`) + 6 jenis lain, yaitu 2 benar/salah (`bs`), 2 pilih beberapa (`multi`), 1 urutkan (`urut`), 1 isian singkat (`isian`). Data ada di JSON `<script id="data">`.
+  - Setiap ronde berisi 20 soal: 14 pilihan ganda + 6 jenis lain, dan setiap jenis muncul minimal sekali. Mode "Semua materi" mengambil dari semua Day, latihan per Day hanya dari Day itu.
+  - Timer per jenis: pg/bs 20 detik, multi/isian 30 detik, urut 40 detik. Bonus kecepatan dihitung dari timer jenis itu. Poin benar = 600 + hingga 400 bonus kecepatan + 100 kalau streak 3 atau lebih.
   - Pembahasan soal yang salah, tombol "Salin hasil", dan placeholder nama "contoh: Ashraf".
   - Papan skor memanggil `/api/skor`. Selama endpoint itu belum ada, halaman masuk "mode pratinjau" dan memakai localStorage.
 - Sudah dites dengan Playwright di ukuran HP (390 px) dan desktop (1280 px), tanpa error JS.
