@@ -212,11 +212,12 @@ blockquote{margin:0 0 18px;font:700 25px/1.35 Judul}
 #intro.keluar .iris{clip-path:circle(150% at var(--ix,50%) var(--iy,60%))}#intro.keluar .iris::after{opacity:1;transition:opacity .45s .75s}
 #lewati{position:absolute;right:16px;top:14px;z-index:7;background:#0009;border:1px solid #dcb46380;color:var(--ink)}
 .kakiintro{position:absolute;left:0;right:0;bottom:24px;z-index:6;text-align:center;pointer-events:none}.kakiintro p{margin:0 0 10px;color:#f6eedd;text-shadow:0 0 8px #000,0 0 3px #000;animation:kedip 2.6s infinite}@keyframes kedip{50%{opacity:.5}}
+#intro[data-a="1"] .kakiintro{bottom:0;padding:14px 0 24px;background:#0c3a34;border-top:1px solid var(--gold)}
 .titik{display:flex;justify-content:center;gap:9px}.titik i{width:9px;height:9px;rotate:45deg;border:1px solid var(--gold);background:#0d1230;transition:background .4s}.titik i.on{background:var(--gold)}
 .kelopak{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity 1s 1s}#intro[data-a="1"] .kelopak{opacity:0;transition:none}
 .kelopak i{position:absolute;top:-6%;width:15px;height:11px;opacity:.85;border-radius:90% 10% 80% 30%;background:linear-gradient(120deg,#d9688a,#8c2348);animation:jatuh linear infinite}
 @keyframes jatuh{to{transform:translate(14vw,112vh) rotate(560deg)}}
-@media(max-width:700px){.hero::after{width:max(100%,640px);aspect-ratio:800/460;transform:translate(-50%,24%);background-image:url(img/horizon-hp.svg)}.hero{padding-bottom:170px}#intro[data-a="3"] .moto2,#intro[data-a="4"] .moto2{transform:translateY(calc(-20vh - var(--m)*.42)) scale(.5)}
+@media(max-width:700px){.hero::after{width:max(100%,640px);aspect-ratio:800/460;transform:translate(-50%,36%);background-image:url(img/horizon-hp.svg)}.hero{padding-bottom:170px}#intro[data-a="3"] .moto2,#intro[data-a="4"] .moto2{transform:translateY(calc(-20vh - var(--m)*.42)) scale(.5)}
 .jalan{top:32vh}.jalan h2{font-size:26px}.jalur{aspect-ratio:auto;height:100%;width:86vw;align-self:stretch}.jalur svg{display:none}.jalur div{position:static;translate:none;width:100%;display:grid;grid-template-columns:auto 1fr;text-align:left;align-items:center;column-gap:14px;height:20%}.jalur img{height:min(10vh,84px);width:auto;margin:0}.jalur b{font-size:19px}.jalur span{font-size:15px}}
 @media(max-height:600px){#intro:not([data-a="1"]) .kakiintro p{display:none}.kakiintro{bottom:14px}.jalan{bottom:38px}}
 @media(max-height:480px) and (min-width:560px){#intro{--m:34vh}.moto2 p,.jalur span{display:none}#intro[data-a="4"] .kakiintro{display:none}.jalan h2{font-size:24px}.jalur{width:min(86vw,150vh);aspect-ratio:1080/330}.jalur div{width:15%}.jalur b{font-size:16px}.ajak h2{margin-bottom:16px}.ajak button{padding:10px 28px}}
