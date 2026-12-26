@@ -8,7 +8,8 @@
 
 ## Struktur situs (Desember 2026)
 - `index.html` berisi beranda satu halaman (hero, peta `#peta`, kuis `#kuis`, kotak pendapat) dan halaman materi `#<pulau>/<nomor pos>`. Selama kuis dimainkan, `body.fokus` menyembunyikan bagian beranda lainnya.
-- Tema: "Before the last petal falls, find the prince." Pulau digambar sebagai planet. Latar `img/langit.webp` dan logo berasal dari panitia (putih di logo sudah dihapus).
+- Tema: "Before the last petal falls, find the prince." Gayanya elegan, bukan lucu: warna permata yang dalam (zamrud, anggur, safir, ametis), garis emas tipis `#dcb463`, ikon garis, sudut tegas. Jangan pakai ilustrasi kartun atau warna cerah.
+- Latar `img/langit.webp` dari panitia HANYA untuk peta. Setiap adegan intro, beranda, kuis, dan pulau punya latarnya sendiri. Warna pulau ada di field `c` (terang) dan `w` (dalam) pada JSON materi. Gambar lain berupa SVG. Logo dari panitia (putihnya sudah dihapus), tanpa tulisan melingkar.
 - Intro empat adegan (`#intro`, `data-a` 1 sampai 4) muncul sekali per kunjungan (sessionStorage `skhole-intro`). Gerbang menunggu ketukan, lalu adegan maju sendiri. Bulan dan moto adalah elemen yang sama di semua adegan, hanya posisinya yang berubah. Keluar lewat lingkaran emas (`.iris`).
 - Pindah pulau (`lewatTirai`): peta mendekat ke planet, tirai langit (`#tirai`) menutup, kartu nama pulau muncul, lalu tirai membuka. Alamat dibaca ulang saat tirai tertutup supaya ketukan terakhir yang menang. Pindah pos memakai animasi balik kertas. Semua gerak mati kalau `prefers-reduced-motion` aktif.
 - Peta dibagi per materi, bukan per Day: 11 pulau (44 pos) + Planet Pangeran (kuis akhir). Halaman pulau hanya berisi materi, tanpa soal.
