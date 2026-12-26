@@ -7,11 +7,13 @@
 - Bahasa: semua teks yang dilihat pemain berbahasa Indonesia.
 
 ## Struktur situs (Desember 2026)
-- `index.html` berisi tiga halaman yang dipilih lewat hash: `#peta` (halaman depan), `#<pulau>/<nomor pos>` (materi), dan `#kuis`.
-- Peta dibagi per materi, bukan per Day: 11 pulau (44 pos) + Kuis Akhir. Halaman pulau hanya berisi materi, tanpa soal.
+- `index.html` berisi beranda satu halaman (hero, peta `#peta`, kuis `#kuis`, kotak pendapat) dan halaman materi `#<pulau>/<nomor pos>`. Selama kuis dimainkan, `body.fokus` menyembunyikan bagian beranda lainnya.
+- Tema: "Before the last petal falls, find the prince." Pulau digambar sebagai planet. Latar `img/langit.webp` dan logo berasal dari panitia (putih di logo sudah dihapus).
+- Intro empat adegan (`#intro`) muncul sekali per kunjungan (sessionStorage `skhole-intro`), bisa dilewati, dan bisa diputar ulang dari footer.
+- Peta dibagi per materi, bukan per Day: 11 pulau (44 pos) + Planet Pangeran (kuis akhir). Halaman pulau hanya berisi materi, tanpa soal.
 - Isi materi ada di JSON `<script id="materi">`, disusun dari modul PDF. Tipe blok: p, h, dl, steps, tap, vs, tags, list, quote, note, rumah.
-- Pulau berwarna setelah semua posnya dibuka (localStorage `skhole-baca`).
-- `img/` berisi latar dan gambar pulau (WebP), `font/` berisi Gaegu dan Mali.
+- Pulau bertanda centang setelah semua posnya dibuka (localStorage `skhole-baca`). Kotak pendapat hanya tersimpan di perangkat (localStorage `skhole-pendapat`).
+- Font judul: Britannic Bold kalau terpasang di perangkat, selain itu Philosopher. Font isi: Figtree. Jangan pakai font bergaya poster panitia.
 - Bank 156 soal ada di `<script id="data">`; field `s` sekarang nama pulau. Pilihan kuis: semua materi (masuk papan skor) atau per materi.
 
 ## Yang sudah selesai
