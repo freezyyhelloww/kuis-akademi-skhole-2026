@@ -9,7 +9,8 @@
 ## Struktur situs (Desember 2026)
 - `index.html` berisi beranda satu halaman (hero, peta `#peta`, kuis `#kuis`, kotak pendapat) dan halaman materi `#<pulau>/<nomor pos>`. Selama kuis dimainkan, `body.fokus` menyembunyikan bagian beranda lainnya.
 - Tema: "Before the last petal falls, find the prince." Pulau digambar sebagai planet. Latar `img/langit.webp` dan logo berasal dari panitia (putih di logo sudah dihapus).
-- Intro empat adegan (`#intro`) muncul sekali per kunjungan (sessionStorage `skhole-intro`), bisa dilewati, dan bisa diputar ulang dari footer.
+- Intro empat adegan (`#intro`, `data-a` 1 sampai 4) muncul sekali per kunjungan (sessionStorage `skhole-intro`). Gerbang menunggu ketukan, lalu adegan maju sendiri. Bulan dan moto adalah elemen yang sama di semua adegan, hanya posisinya yang berubah. Keluar lewat lingkaran emas (`.iris`).
+- Pindah pulau (`lewatTirai`): peta mendekat ke planet, tirai langit (`#tirai`) menutup, kartu nama pulau muncul, lalu tirai membuka. Alamat dibaca ulang saat tirai tertutup supaya ketukan terakhir yang menang. Pindah pos memakai animasi balik kertas. Semua gerak mati kalau `prefers-reduced-motion` aktif.
 - Peta dibagi per materi, bukan per Day: 11 pulau (44 pos) + Planet Pangeran (kuis akhir). Halaman pulau hanya berisi materi, tanpa soal.
 - Isi materi ada di JSON `<script id="materi">`, disusun dari modul PDF. Tipe blok: p, h, dl, steps, tap, vs, tags, list, quote, note, rumah.
 - Pulau bertanda centang setelah semua posnya dibuka (localStorage `skhole-baca`). Kotak pendapat hanya tersimpan di perangkat (localStorage `skhole-pendapat`).
