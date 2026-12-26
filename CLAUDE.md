@@ -6,9 +6,17 @@
 - Materi: Day 0, Day 1, Day 2, Day 4, Day 5, dan Mentoring Days Out. Day 3 tidak ada di sumber.
 - Bahasa: semua teks yang dilihat pemain berbahasa Indonesia.
 
+## Struktur situs (Desember 2026)
+- `index.html` berisi tiga halaman yang dipilih lewat hash: `#peta` (halaman depan), `#<pulau>/<nomor pos>` (materi), dan `#kuis`.
+- Peta dibagi per materi, bukan per Day: 11 pulau (44 pos) + Kuis Akhir. Halaman pulau hanya berisi materi, tanpa soal.
+- Isi materi ada di JSON `<script id="materi">`, disusun dari modul PDF. Tipe blok: p, h, dl, steps, tap, vs, tags, list, quote, note, rumah.
+- Pulau berwarna setelah semua posnya dibuka (localStorage `skhole-baca`).
+- `img/` berisi latar dan gambar pulau (WebP), `font/` berisi Gaegu dan Mali.
+- Bank 156 soal ada di `<script id="data">`; field `s` sekarang nama pulau. Pilihan kuis: semua materi (masuk papan skor) atau per materi.
+
 ## Yang sudah selesai
-- `index.html`: situs statis satu file berisi CSS, JS, dan bank 156 soal per Day: 20 pilihan ganda (`t: "pg"`) + 6 jenis lain, yaitu 2 benar/salah (`bs`), 2 pilih beberapa (`multi`), 1 urutkan (`urut`), 1 isian singkat (`isian`). Data ada di JSON `<script id="data">`.
-  - Setiap ronde berisi 20 soal: 14 pilihan ganda + 6 jenis lain, dan setiap jenis muncul minimal sekali. Mode "Semua materi" mengambil dari semua Day, latihan per Day hanya dari Day itu.
+- `index.html`: situs statis satu file berisi CSS, JS, dan bank 156 soal: pilihan ganda (`t: "pg"`), benar/salah (`bs`), pilih beberapa (`multi`), urutkan (`urut`), isian singkat (`isian`). Data ada di JSON `<script id="data">`.
+  - Setiap ronde berisi 20 soal: 14 pilihan ganda + 6 jenis lain, dan setiap jenis muncul minimal sekali. Latihan per materi memakai semua soal pulau itu (6 sampai 19 soal).
   - Timer per jenis: pg/bs 20 detik, multi/isian 30 detik, urut 40 detik. Bonus kecepatan dihitung dari timer jenis itu. Poin benar = 600 + hingga 400 bonus kecepatan + 100 kalau streak 3 atau lebih.
   - Pembahasan soal yang salah, tombol "Salin hasil", dan placeholder nama "contoh: Ashraf".
   - Papan skor memanggil `/api/skor`. Selama endpoint itu belum ada, halaman masuk "mode pratinjau" dan memakai localStorage.
